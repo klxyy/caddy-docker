@@ -35,6 +35,25 @@ jobs:
               ref: 'main',
               inputs: {
                 caddy_version: '${{ steps.check.outputs.version }}'
+              },{
+              request: {
+                headers: { "X-GitHub-Api-Version": "2026-03-10" }
               }
             })
             console.log('Triggered build for version: ${{ steps.check.outputs.version }}')
+
+      - name: Delete this run if no new version
+        if: steps.check.outputs.new_version == 'fasle'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.deleteWorkflowRun({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.runId
+            }, {
+              request: {
+                headers: { "X-GitHub-Api-Version": "2026-03-10" }
+              }
+            })
+            console.log('No new version, deleted this run:', context.runId)
