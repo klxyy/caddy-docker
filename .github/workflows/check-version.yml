@@ -1,9 +1,6 @@
 name: Check Version
 
 on:
-  schedule:
-    # Run daily at 00:00 UTC
-    - cron: '0 0 * * *'
   workflow_dispatch:
 
 jobs:
@@ -35,7 +32,7 @@ jobs:
               ref: 'main',
               inputs: {
                 caddy_version: '${{ steps.check.outputs.version }}'
-              },{
+              }, {
               request: {
                 headers: { "X-GitHub-Api-Version": "2026-03-10" }
               }
