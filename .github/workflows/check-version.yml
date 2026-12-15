@@ -43,7 +43,7 @@ jobs:
             console.log('Triggered build for version: ${{ steps.check.outputs.version }}')
 
       - name: Delete this run if no new version
-        if: steps.check.outputs.new_version == 'fasle'
+        if: steps.check.outputs.new_version == 'false'
         uses: actions/github-script@v9
         with:
           script: |
